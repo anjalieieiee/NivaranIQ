@@ -1,19 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>NivaranIQ - Grievance Intelligence</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f5fa;color:#202c43;font-family:Arial,sans-serif}
-header{background:#14213d;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold}
+header{background:#14213d;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.logo{font-size:25px;font-weight:bold;margin:0}
 .logo span{color:#78a5ff}
-header p{font-size:12px;color:#cbd5e8;margin:5px 0}
-button{border:0;border-radius:8px;padding:11px 15px;background:#3157d5;color:white;font-weight:bold;cursor:pointer}
+header p{font-size:13px;color:#cbd5e8;margin:5px 0}
+button{border:0;border-radius:8px;padding:11px 15px;background:#3157d5;color:white;font-weight:bold;cursor:pointer;min-height:44px;font-family:inherit;font-size:14px}
 button:hover{opacity:.88}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,main:focus-visible{outline:3px solid #1a3fbf;outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#14213d;padding:12px 16px;z-index:10;border-radius:0 0 8px 0;font-weight:bold}
+.skip:focus{left:0}
 .container{max-width:1050px;margin:24px auto;padding:0 15px}
 .notice{background:#fff7e6;border:1px solid #eed8a4;padding:13px;border-radius:9px;font-size:13px;line-height:1.5;margin-bottom:20px}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
@@ -23,343 +26,1080 @@ nav button.active{background:#14213d;color:white}
 h2{font-size:19px;margin:0 0 14px}
 h3{font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-.stat small{color:#68748a}
+.stat small{color:#5a667c}
 .stat strong{display:block;font-size:25px;color:#14213d;margin-top:8px}
 label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d8deea;border-radius:8px;font:inherit;background:white}
+input,select,textarea{width:100%;padding:12px;border:1px solid #8b96ab;border-radius:8px;font:inherit;background:white;min-height:44px}
 textarea{min-height:110px}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
 .secondary{background:#e8edf8;color:#243858}
-.result{background:#eff4ff;border-left:4px solid #3157d5;padding:13px;border-radius:7px;margin-top:14px;line-height:1.6}
-.muted{font-size:13px;color:#68748a;line-height:1.5}
+.result{background:#eff4ff;border-left:4px solid #3157d5;padding:13px;border-radius:7px;margin-top:14px;line-height:1.6;overflow-wrap:anywhere}
+.muted{font-size:14px;color:#5a667c;line-height:1.5}
 .hidden{display:none!important}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{padding:12px 0;border-bottom:1px solid #edf0f5}
-.good{color:#16845b;font-weight:bold}
-.warn{color:#a66b00;font-weight:bold}
-.tag{display:inline-block;background:#e8efff;color:#294ab1;padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}
-footer{text-align:center;color:#68748a;font-size:12px;padding:20px}
+.item{padding:12px 0;border-bottom:1px solid #edf0f5;overflow-wrap:anywhere}
+.good{color:#0f6b49;font-weight:bold}
+.warn{color:#8a5a00;font-weight:bold}
+.tag{display:inline-block;background:#e8efff;color:#294ab1;padding:5px 9px;border-radius:20px;font-size:13px;margin:3px}
+.tag.alert{background:#fff0d6;color:#7a4d00}
+footer{text-align:center;color:#5a667c;font-size:13px;padding:20px}
 @media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}header{padding:17px}.panel{padding:14px}}
+@media(max-width:400px){.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header>
- <div>
-  <div class="logo">Nivaran<span>IQ</span></div>
-  <p>Don't Just Resolve Complaints. Prevent Them.</p>
- </div>
- <span>MP | DEMO</span>
+<div>
+<h1 class="logo">Nivaran<span>IQ</span></h1>
+<p>Don't Just Resolve Complaints. Prevent Them.</p>
+</div>
+<span>MP | DEMO</span>
 </header>
+<main class="container" id="main" tabindex="-1">
+<div class="notice">
+<b>DEMO MODE:</b> This prototype uses fictional sample complaints. It is not connected to CM Helpline 181 or government databases. Do not enter real personal information.
+</div>
+<nav aria-label="Main sections">
+<button type="button" class="active" aria-current="page" data-tab="dashboard" onclick="showTab('dashboard',this)">Dashboard</button>
+<button type="button" data-tab="analyzer" onclick="showTab('analyzer',this)">Complaint Analysis</button>
+<button type="button" data-tab="insights" onclick="showTab('insights',this)">Root Causes</button>
+<button type="button" data-tab="prevention" onclick="showTab('prevention',this)">Prevention Tracker</button>
+<button type="button" data-tab="testing" onclick="showTab('testing',this)">Testing</button>
+</nav>
 
-<main class="container">
- <div class="notice">
-  <b>DEMO MODE:</b> This prototype uses fictional sample complaints. It is not connected to CM Helpline 181 or government databases. Do not enter real personal information.
- </div>
+<section id="dashboard" aria-label="Dashboard">
+<div class="stats">
+<div class="stat"><small>Total complaints</small><strong id="total">0</strong></div>
+<div class="stat"><small>High priority</small><strong id="high">0</strong></div>
+<div class="stat"><small>Possible repeats</small><strong id="repeats">0</strong></div>
+<div class="stat"><small>Departments</small><strong id="departments">0</strong></div>
+</div>
+<div class="panel">
+<h2>Grievance Overview</h2>
+<div id="overview"></div>
+</div>
+<div class="panel">
+<h2>Recent Complaints</h2>
+<div id="recent"></div>
+</div>
+</section>
 
- <nav>
-  <button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
-  <button onclick="showTab('analyzer',this)">Complaint Analysis</button>
-  <button onclick="showTab('insights',this)">Root Causes</button>
-  <button onclick="showTab('testing',this)">Testing</button>
- </nav>
+<section id="analyzer" class="hidden" aria-label="Complaint analysis">
+<div class="panel">
+<h2>Complaint Analysis</h2>
+<p class="muted">Analyze a fictional complaint in Hindi or English using the demo rule-based engine.</p>
+<label for="complaint">Complaint description</label>
+<textarea id="complaint" maxlength="1000" placeholder="Example: Water supply has stopped in Ward 5..."></textarea>
+<div class="grid">
+<div><label for="district">District</label>
+<select id="district">
+<option>Bhopal</option><option>Indore</option><option>Gwalior</option><option>Jabalpur</option><option>Ujjain</option>
+</select>
+</div>
+<div><label for="ward">Area / Ward</label>
+<input id="ward" maxlength="40" placeholder="Example: Ward 5">
+</div>
+</div>
+<div class="actions">
+<button type="button" onclick="analyzeComplaint()">Analyze Complaint</button>
+<button type="button" class="secondary" onclick="clearForm()">Clear</button>
+</div>
+<div id="analysisResult" aria-live="polite"></div>
+</div>
+</section>
 
- <section id="dashboard">
-  <div class="stats">
-   <div class="stat"><small>Total complaints</small><strong id="total">0</strong></div>
-   <div class="stat"><small>High priority</small><strong id="high">0</strong></div>
-   <div class="stat"><small>Possible repeats</small><strong id="repeats">0</strong></div>
-   <div class="stat"><small>Departments</small><strong id="departments">0</strong></div>
-  </div>
-  <div class="panel">
-   <h2>Grievance Overview</h2>
-   <div id="overview"></div>
-  </div>
-  <div class="panel">
-   <h2>Recent Complaints</h2>
-   <div id="recent"></div>
-  </div>
- </section>
+<section id="insights" class="hidden" aria-label="Root causes">
+<div class="panel">
+<h2>Root-Cause Intelligence</h2>
+<p class="muted">Potential patterns based on demo complaint keywords. Human review is required.</p>
+<div id="causes"></div>
+</div>
+<div class="panel">
+<h2>Repeat Complaint Groups</h2>
+<p class="muted">Complaints in the same district whose text, category and ward look related are grouped together. Groups are suggestions for human review, not verified duplicates.</p>
+<div id="groups"></div>
+</div>
+<div class="panel">
+<h2>Recurrence by Location</h2>
+<p class="muted">Places where the same category was reported two or more times in the same district and ward.</p>
+<div id="hotspots"></div>
+</div>
+<div class="panel">
+<h2>Preventive Action Recommendations</h2>
+<div id="recommendations"></div>
+</div>
+</section>
 
- <section id="analyzer" class="hidden">
-  <div class="panel">
-   <h2>Complaint Analysis</h2>
-   <p class="muted">Analyze a fictional complaint in Hindi or English using the demo rule-based engine.</p>
-   <label>Complaint description</label>
-   <textarea id="complaint" placeholder="Example: Water supply has stopped in Ward 5..."></textarea>
-   <div class="grid">
-    <div><label>District</label>
-     <select id="district">
-      <option>Bhopal</option><option>Indore</option><option>Gwalior</option><option>Jabalpur</option><option>Ujjain</option>
-     </select>
-    </div>
-    <div><label>Area / Ward</label>
-     <input id="ward" placeholder="Example: Ward 5">
-    </div>
-   </div>
-   <div class="actions">
-    <button onclick="analyzeComplaint()">Analyze Complaint</button>
-    <button class="secondary" onclick="clearForm()">Clear</button>
-   </div>
-   <div id="analysisResult"></div>
-  </div>
- </section>
+<section id="prevention" class="hidden" aria-label="Prevention tracker">
+<div class="stats">
+<div class="stat"><small>Total actions</small><strong id="actTotal">0</strong></div>
+<div class="stat"><small>Open</small><strong id="actOpen">0</strong></div>
+<div class="stat"><small>Overdue</small><strong id="actOverdue">0</strong></div>
+<div class="stat"><small>Completed</small><strong id="actDone">0</strong></div>
+</div>
+<div class="panel">
+<h2>Preventive Action Tracker</h2>
+<p class="muted">Record actions planned to stop a complaint from repeating. Use a role or department as the owner, not a personal name or phone number. Actions are saved only in this browser.</p>
+<div class="grid">
+<div><label for="actionCategory">Category</label><select id="actionCategory"></select></div>
+<div><label for="actionDistrict">District</label><select id="actionDistrict"></select></div>
+</div>
+<label for="actionWard">Area / Ward (optional)</label>
+<input id="actionWard" maxlength="40" placeholder="Example: Ward 5">
+<label for="actionDescription">Preventive action</label>
+<textarea id="actionDescription" maxlength="300" placeholder="Example: Inspect the Ward 5 main pipeline and repair leaks"></textarea>
+<div class="grid">
+<div><label for="actionOwner">Owner (role or department)</label><input id="actionOwner" maxlength="60" placeholder="Example: Junior Engineer, Water Dept"></div>
+<div><label for="actionDue">Due date</label><input id="actionDue" type="date"></div>
+</div>
+<label for="actionStatus">Status</label>
+<select id="actionStatus"></select>
+<div class="actions">
+<button type="button" onclick="addAction()">Save Action</button>
+</div>
+<div id="actionMessage" aria-live="polite"></div>
+</div>
+<div class="panel">
+<h2>Tracked Actions</h2>
+<div id="actionList"></div>
+</div>
+</section>
 
- <section id="insights" class="hidden">
-  <div class="panel">
-   <h2>Root-Cause Intelligence</h2>
-   <p class="muted">Potential patterns based on demo complaint keywords. Human review is required.</p>
-   <div id="causes"></div>
-  </div>
-  <div class="panel">
-   <h2>Preventive Action Recommendations</h2>
-   <div id="recommendations"></div>
-  </div>
- </section>
-
- <section id="testing" class="hidden">
-  <div class="panel">
-   <h2>Functional Testing</h2>
-   <p class="muted">Run basic checks on the demo engine.</p>
-   <button onclick="runTests()">Run All Tests</button>
-   <div id="testResults"></div>
-  </div>
- </section>
+<section id="testing" class="hidden" aria-label="Testing">
+<div class="panel">
+<h2>Functional Testing</h2>
+<p class="muted">Run checks on the demo engine: classification, duplicate detection, grouping, validation and the action tracker.</p>
+<button type="button" onclick="runTests()">Run All Tests</button>
+<div id="testResults" aria-live="polite"></div>
+</div>
+</section>
 </main>
 <footer>NivaranIQ · Grievance Prevention Prototype · Human review required</footer>
-  
-<script>
-const KEY="nivaniq_complaints_v1";
 
-const samples=[
-{id:1,text:"Water supply stopped in Ward 5 for three days",district:"Bhopal",ward:"Ward 5",category:"Water Supply",priority:"High",department:"Public Health Engineering"},
-{id:2,text:"No water supply in Ward 5 since three days",district:"Bhopal",ward:"Ward 5",category:"Water Supply",priority:"High",department:"Public Health Engineering"},
-{id:3,text:"Garbage not collected near main road",district:"Indore",ward:"Ward 12",category:"Sanitation",priority:"Medium",department:"Municipal Corporation"},
-{id:4,text:"Street light not working near school",district:"Gwalior",ward:"Ward 3",category:"Street Lighting",priority:"Medium",department:"Municipal Corporation"},
-{id:5,text:"Pension payment delayed for two months",district:"Bhopal",ward:"Ward 8",category:"Pension",priority:"High",department:"Social Justice Department"}
+<script>
+"use strict";
+
+/* ============================================================
+   1. SETTINGS (change numbers here, nowhere else)
+   ============================================================ */
+const KEY = "nivaniq_complaints_v1";      // kept the same so old saved data still loads
+const ACTION_KEY = "nivaniq_actions_v1";
+const DISTRICTS = ["Bhopal", "Indore", "Gwalior", "Jabalpur", "Ujjain"];
+const CATEGORIES = ["Water Supply", "Sanitation", "Street Lighting", "Pension", "Roads", "General"];
+const STATUSES = ["Planned", "In progress", "Completed"];
+const LIMITS = { textMin: 8, textMax: 1000, wardMax: 40, ownerMin: 2, ownerMax: 60, actionMin: 8, actionMax: 300, maxRecords: 500, maxActions: 200 };
+const WEIGHTS = { text: 0.6, category: 0.15, district: 0.15, ward: 0.1 };
+const MATCH = { duplicate: 0.75, related: 0.5, minText: 0.25, wardMismatchCap: 0.7 };
+const WARD_PATTERN = /^[\p{L}\p{M}\p{N}\s.\-,\/#]*$/u;
+
+const samples = [
+  { id: 1, text: "Water supply stopped in Ward 5 for three days", district: "Bhopal", ward: "Ward 5", category: "Water Supply", priority: "High", department: "Public Health Engineering" },
+  { id: 2, text: "No water supply in Ward 5 since three days", district: "Bhopal", ward: "Ward 5", category: "Water Supply", priority: "High", department: "Public Health Engineering" },
+  { id: 3, text: "Garbage not collected near main road", district: "Indore", ward: "Ward 12", category: "Sanitation", priority: "Medium", department: "Municipal Corporation" },
+  { id: 4, text: "Street light not working near school", district: "Gwalior", ward: "Ward 3", category: "Street Lighting", priority: "Medium", department: "Municipal Corporation" },
+  { id: 5, text: "Pension payment delayed for two months", district: "Bhopal", ward: "Ward 8", category: "Pension", priority: "High", department: "Social Justice Department" }
 ];
 
-let complaints=[];
+/* ============================================================
+   2. APP STATE
+   ============================================================ */
+let complaints = [];
+let actions = [];
+let dataVersion = 0;          // goes up every time complaints change
+let groupsCache = null;       // saved result of buildGroups
+let groupsVersion = -1;
+let comparisonCount = 0;      // counts how many record pairs were compared
+let lastGroupComparisons = 0;
+let tokenizeRuns = 0;         // counts how many times text was really tokenized
 
-function loadData(){
- try{
-  const saved=localStorage.getItem(KEY);
-  complaints=saved?JSON.parse(saved):samples;
-  if(!Array.isArray(complaints)) complaints=samples;
- }catch(e){complaints=samples;}
- saveData();
+/* ============================================================
+   3. SMALL HELPERS
+   ============================================================ */
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function (ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+  });
 }
 
-function saveData(){
- try{localStorage.setItem(KEY,JSON.stringify(complaints));}
- catch(e){console.error("Storage unavailable",e);}
+function cleanText(value) {
+  return String(value === null || value === undefined ? "" : value)
+    .replace(/[\u0000-\u001F\u007F]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-function showTab(id,button){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- if(id==="dashboard")renderDashboard();
- if(id==="insights")renderInsights();
+function countBy(list, fn) {
+  const out = Object.create(null);
+  list.forEach(function (x) { const k = fn(x); out[k] = (out[k] || 0) + 1; });
+  return out;
 }
 
-function classify(text){
- const t=text.toLowerCase();
- let category="General";
- let department="Public Service Department";
- let cause="Unclassified service issue";
-
- if(/water|पानी|जल|नल|supply/.test(t)){
-  category="Water Supply";
-  department="Public Health Engineering";
-  cause="Water supply disruption";
- }else if(/garbage|waste|कचरा|सफाई|नाली|drain/.test(t)){
-  category="Sanitation";
-  department="Municipal Corporation";
-  cause="Waste collection or drainage issue";
- }else if(/light|बत्ती|streetlight|रोशनी/.test(t)){
-  category="Street Lighting";
-  department="Municipal Corporation";
-  cause="Lighting maintenance issue";
- }else if(/pension|पेंशन/.test(t)){
-  category="Pension";
-  department="Social Justice Department";
-  cause="Pension payment delay";
- }else if(/road|सड़क|गड्ढा|pothole/.test(t)){
-  category="Roads";
-  department="Public Works Department";
-  cause="Road maintenance issue";
- }
-
- const priority=/urgent|emergency|danger|accident|three days|3 days|four days|4 days|पांच दिन|5 days|बंद है/.test(t)?"High":"Medium";
- return {category,department,cause,priority};
+function topKey(counts) {
+  let best = null, max = -1;
+  Object.keys(counts).forEach(function (k) { if (counts[k] > max) { max = counts[k]; best = k; } });
+  return best;
 }
 
-function normalize(text){
- return text.toLowerCase()
- .replace(/[^\p{L}\p{N}\s]/gu," ")
- .replace(/\s+/g," ").trim();
+function makeId(usedIds) {
+  let id = Date.now();
+  while (usedIds.has(id)) id++;
+  return id;
 }
 
-function similarity(a,b){
- const A=new Set(normalize(a).split(" ").filter(Boolean));
- const B=new Set(normalize(b).split(" ").filter(Boolean));
- if(!A.size||!B.size)return 0;
- const intersection=[...A].filter(x=>B.has(x)).length;
- return intersection/(A.size+B.size-intersection);
+function uniqueId(list) {
+  return makeId(new Set(list.map(function (x) { return x.id; })));
 }
 
-function findDuplicates(text){
- return complaints.filter(c=>similarity(text,c.text)>=0.45);
+function formatDate(ts) {
+  if (typeof ts !== "number") return "not recorded";
+  try { return new Date(ts).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); }
+  catch (e) { return "recorded"; }
 }
 
-function analyzeComplaint(){
- const text=document.getElementById("complaint").value.trim();
- const district=document.getElementById("district").value;
- const ward=document.getElementById("ward").value.trim();
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
- if(text.length<8){
-  document.getElementById("analysisResult").innerHTML=
-  '<div class="result warn">Please enter a complaint with at least 8 characters.</div>';
-  return;
- }
-
- const result=classify(text);
- const duplicates=findDuplicates(text);
- const record={
-  id:Date.now(),
-  text:text,
-  district:district,
-  ward:ward||"Not specified",
-  category:result.category,
-  priority:result.priority,
-  department:result.department,
-  cause:result.cause
- };
-
- complaints.unshift(record);
- saveData();
- renderDashboard();
-
- document.getElementById("analysisResult").innerHTML=
- '<div class="result">'+
- '<h3>Analysis Result</h3>'+
- '<p><b>Category:</b> '+result.category+'</p>'+
- '<p><b>Department:</b> '+result.department+'</p>'+
- '<p><b>Potential root cause:</b> '+result.cause+'</p>'+
- '<p><b>Priority:</b> '+result.priority+'</p>'+
- '<p><b>Possible similar complaints:</b> '+duplicates.length+'</p>'+
- '<p class="muted">This is a rule-based demo assessment. It is not an official decision or verified duplicate match.</p>'+
- '<p class="good">Complaint added to local demo records.</p>'+
- '</div>';
+function todayString() {
+  const d = new Date();
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
 }
 
-function clearForm(){
- document.getElementById("complaint").value="";
- document.getElementById("ward").value="";
- document.getElementById("analysisResult").innerHTML="";
+function isValidDateString(s) {
+  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const parts = s.split("-").map(Number);
+  const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  return dt.getUTCFullYear() === parts[0] && dt.getUTCMonth() === parts[1] - 1 && dt.getUTCDate() === parts[2];
 }
 
-function renderDashboard(){
- document.getElementById("total").textContent=complaints.length;
- document.getElementById("high").textContent=complaints.filter(c=>c.priority==="High").length;
+function val(id) { return document.getElementById(id).value; }
+function setVal(id, v) { document.getElementById(id).value = v; }
 
- let repeats=0;
- for(let i=0;i<complaints.length;i++){
-  for(let j=i+1;j<complaints.length;j++){
-   if(similarity(complaints[i].text,complaints[j].text)>=0.45)repeats++;
+/* ============================================================
+   4. RULE-BASED CLASSIFICATION (unchanged behaviour)
+   ============================================================ */
+function classify(text) {
+  const t = text.toLowerCase();
+  let category = "General";
+  let department = "Public Service Department";
+  let cause = "Unclassified service issue";
+  if (/water|पानी|जल|नल|supply/.test(t)) {
+    category = "Water Supply"; department = "Public Health Engineering"; cause = "Water supply disruption";
+  } else if (/garbage|waste|कचरा|सफाई|नाली|drain/.test(t)) {
+    category = "Sanitation"; department = "Municipal Corporation"; cause = "Waste collection or drainage issue";
+  } else if (/light|बत्ती|streetlight|रोशनी/.test(t)) {
+    category = "Street Lighting"; department = "Municipal Corporation"; cause = "Lighting maintenance issue";
+  } else if (/pension|पेंशन/.test(t)) {
+    category = "Pension"; department = "Social Justice Department"; cause = "Pension payment delay";
+  } else if (/road|सड़क|गड्ढा|pothole/.test(t)) {
+    category = "Roads"; department = "Public Works Department"; cause = "Road maintenance issue";
   }
- }
- document.getElementById("repeats").textContent=repeats;
-
- const departments=new Set(complaints.map(c=>c.department));
- document.getElementById("departments").textContent=departments.size;
-
- const counts={};
- complaints.forEach(c=>counts[c.category]=(counts[c.category]||0)+1);
-
- document.getElementById("overview").innerHTML=
- Object.entries(counts).map(([name,count])=>
- '<div class="item"><b>'+name+'</b><span style="float:right">'+count+'</span>'+
- '<div style="height:8px;background:#e9edf5;border-radius:10px;margin-top:8px"><div style="height:8px;width:'+Math.round(count/Math.max(complaints.length,1)*100)+'%;background:#3157d5;border-radius:10px"></div></div></div>'
- ).join("");
-
- document.getElementById("recent").innerHTML=
- complaints.slice(0,5).map(c=>
- '<div class="item"><b>'+escapeHTML(c.category)+'</b> · '+escapeHTML(c.district)+
- '<p class="muted">'+escapeHTML(c.text)+'</p>'+
- '<span class="tag">'+escapeHTML(c.priority)+'</span></div>'
- ).join("")||"No complaints yet.";
+  const priority = /urgent|emergency|danger|accident|three days|3 days|four days|4 days|पांच दिन|5 days|बंद है/.test(t) ? "High" : "Medium";
+  return { category: category, department: department, cause: cause, priority: priority };
 }
 
+/* Keyword hints that suggest WHY complaints repeat. These are guesses from words, not verified causes. */
+const FACTOR_RULES = {
+  "Water Supply": [
+    [/leak|burst|pipe|पाइप|लीक/, "Possible pipeline leak or damage"],
+    [/pressure|दबाव/, "Low water pressure"],
+    [/dirty|contaminat|smell|muddy|गंदा|दूषित/, "Water quality concern"]
+  ],
+  "Sanitation": [[/drain|नाली|overflow|blocked|choke|sewer|सीवर/, "Blocked or overflowing drainage"]],
+  "Street Lighting": [[/pole|wire|cable|खंभा|तार/, "Pole or wiring fault"]],
+  "Pension": [
+    [/document|verif|kyc|aadhaar|आधार|सत्यापन/, "Document or verification pending"],
+    [/bank|account|बैंक|खाता/, "Bank or account issue"]
+  ],
+  "Roads": [
+    [/pothole|गड्ढा|गड्ढे/, "Potholes or surface damage"],
+    [/waterlog|flood|जलभराव/, "Waterlogging on road"]
+  ],
+  "General": []
+};
+const FACTOR_DEFAULT = {
+  "Water Supply": "Supply interruption (reason not stated)",
+  "Sanitation": "Missed waste collection",
+  "Street Lighting": "Lamp or fitting not working",
+  "Pension": "Payment processing delay",
+  "Roads": "Road maintenance needed",
+  "General": "Reason not stated"
+};
 
-function renderInsights(){
- const causes={};
-
- complaints.forEach(c=>{
-  const storedCause = typeof c.cause === "string" ? c.cause.trim() : "";
-  const cause = storedCause && storedCause.toLowerCase() !== "undefined"
-   ? storedCause
-   : classify(c.text || "").cause || "Unclassified service issue";
-
-  causes[cause]=(causes[cause]||0)+1;
-});
-
- document.getElementById("causes").innerHTML=
- Object.entries(causes).sort((a,b)=>b[1]-a[1]).map(([cause,count])=>
- '<div class="item"><b>'+escapeHTML(cause)+'</b><p class="muted">'+count+' related demo complaints found.</p></div>'
- ).join("")||"No patterns found.";
-
- const actions={
- "Water Supply":"Inspect local pipelines, check supply schedules and review maintenance logs.",
- "Sanitation":"Review collection routes and missed-pickup records.",
- "Street Lighting":"Inspect faulty lights and review maintenance response times.",
- "Pension":"Review pending application records and payment processing delays.",
- "Roads":"Inspect reported road sections and review repair schedules.",
- "General":"Review complaint details and route to the appropriate department."
- };
-
- const categories=[...new Set(complaints.map(c=>c.category || classify(c.text || "").category))];
-
- document.getElementById("recommendations").innerHTML=
- categories.map(c=>'<div class="item"><b>'+escapeHTML(c)+'</b><p class="muted">'+(actions[c]||actions.General)+'</p></div>').join("");
+function contributingFactor(record) {
+  const t = String(record.text || "").toLowerCase();
+  const rules = FACTOR_RULES[record.category] || [];
+  for (let i = 0; i < rules.length; i++) {
+    if (rules[i][0].test(t)) return rules[i][1];
+  }
+  return FACTOR_DEFAULT[record.category] || "Reason not stated";
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,function(ch){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
- });
+/* ============================================================
+   5. TEXT SIMILARITY (tokens are saved so they are built only once per complaint)
+   ============================================================ */
+const STOPWORDS = new Set([
+  "the", "a", "an", "in", "on", "at", "of", "for", "to", "is", "are", "was", "were", "be", "been", "has", "have", "had",
+  "and", "or", "with", "from", "since", "near", "by", "it", "this", "that", "there",
+  "hai", "hain", "ka", "ki", "ke", "me", "mein", "se", "ko", "par", "aur",
+  "है", "हैं", "था", "थी", "थे", "का", "की", "के", "में", "से", "को", "पर", "और", "यह", "वह", "भी"
+]);
+
+function normalize(text) {
+  return text.toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")   // \p{M} keeps Hindi vowel marks
+    .replace(/\s+/g, " ").trim();
 }
 
-function runTests(){
- const tests=[];
- function check(name,condition){
-  tests.push({name:name,passed:!!condition});
- }
- check("Complaint classification",classify("Water supply stopped").category==="Water Supply");
- check("Sanitation classification",classify("Garbage not collected").category==="Sanitation");
- check("Pension classification",classify("Pension payment delayed").category==="Pension");
- check("High priority detection",classify("Water stopped for 3 days").priority==="High");
- check("Text normalization",normalize(" WATER! ")==="water");
- check("Duplicate similarity",similarity("water supply stopped","water supply stopped")===1);
- check("Empty text similarity",similarity("","water")===0);
- check("HTML escaping",escapeHTML("<test>").includes("&lt;"));
- check("Sample dataset exists",samples.length>=5);
-
- const passed=tests.filter(t=>t.passed).length;
- document.getElementById("testResults").innerHTML=
- '<div class="result"><h3>Test Summary: '+passed+'/'+tests.length+' Passed</h3>'+
- tests.map(t=>'<p>'+(t.passed?'✅':'❌')+' '+t.name+'</p>').join("")+
- '</div>';
+function tokenize(text) {
+  return normalize(text).split(" ").filter(function (w) { return w && !STOPWORDS.has(w); });
 }
 
-function toggleLanguage(){
- alert("Hindi interface translation will be added in the next improvement.");
+const tokenCache = new WeakMap();
+function getTokens(record) {
+  let t = tokenCache.get(record);
+  if (!t) {
+    tokenizeRuns++;
+    t = new Set(tokenize(record.text));
+    tokenCache.set(record, t);
+  }
+  return t;
 }
 
-loadData();
-renderDashboard();
+function jaccard(A, B) {
+  if (!A.size || !B.size) return 0;
+  let inter = 0;
+  A.forEach(function (x) { if (B.has(x)) inter++; });
+  return inter / (A.size + B.size - inter);
+}
+
+function similarity(a, b) {
+  return jaccard(new Set(tokenize(a)), new Set(tokenize(b)));
+}
+
+/* ============================================================
+   6. DUPLICATE DETECTION (text + district + ward + category)
+   ============================================================ */
+function normalizeWard(ward) {
+  if (!ward || ward === "Not specified") return "";
+  return String(ward).toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]/gu, "")
+    .replace(/^(ward|वार्ड)/u, "");
+}
+
+/* Returns null when two complaints are not related, otherwise an object describing the match. */
+function compareRecords(a, b) {
+  comparisonCount++;
+  if (a.district !== b.district) return null;                 // different district: never a repeat
+  const text = jaccard(getTokens(a), getTokens(b));
+  if (text < MATCH.minText) return null;                      // location/category alone never creates a match
+  const sameCategory = a.category === b.category;
+  const wa = normalizeWard(a.ward), wb = normalizeWard(b.ward);
+  const ward = (!wa || !wb) ? "unknown" : (wa === wb ? "same" : "different");
+  let score = WEIGHTS.text * text + WEIGHTS.district + (sameCategory ? WEIGHTS.category : 0) + (ward === "same" ? WEIGHTS.ward : 0);
+  if (ward === "different") score = Math.min(score, MATCH.wardMismatchCap);   // same words, other ward: at most "related"
+  score = Math.round(score * 1000) / 1000;
+  const level = score >= MATCH.duplicate ? "duplicate" : (score >= MATCH.related ? "related" : null);
+  if (!level) return null;
+  const reasons = ["same district",
+    ward === "same" ? "same ward" : (ward === "different" ? "different ward" : "ward not given"),
+    sameCategory ? "same category" : "different category",
+    "text similarity " + Math.round(text * 100) + "%"];
+  return { level: level, score: score, text: text, sameCategory: sameCategory, ward: ward, reasons: reasons };
+}
+
+function findMatches(record, list) {
+  const out = [];
+  for (let i = 0; i < list.length; i++) {
+    const c = list[i];
+    if (c === record || c.district !== record.district) continue;   // only compare inside the same district
+    const m = compareRecords(record, c);
+    if (m) out.push({ record: c, level: m.level, score: m.score, reasons: m.reasons });
+  }
+  return out.sort(function (x, y) { return y.score - x.score; });
+}
+
+/* ============================================================
+   7. REPEAT GROUPS AND RECURRENCE
+   ============================================================ */
+function summarizeGroup(members) {
+  const sorted = members.slice().sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+  const dated = sorted.filter(function (m) { return typeof m.createdAt === "number"; }).map(function (m) { return m.createdAt; });
+  const wards = [];
+  sorted.forEach(function (m) { if (normalizeWard(m.ward) && wards.indexOf(m.ward) === -1) wards.push(m.ward); });
+  const size = sorted.length;
+  return {
+    size: size,
+    district: sorted[0].district,
+    category: topKey(countBy(sorted, function (m) { return m.category; })),
+    wards: wards,
+    first: dated.length ? Math.min.apply(null, dated) : null,
+    latest: dated.length ? Math.max.apply(null, dated) : null,
+    datedCount: dated.length,
+    factors: countBy(sorted, contributingFactor),
+    members: sorted,
+    label: size >= 3 ? "Persistent" : "Repeat"
+  };
+}
+
+function buildGroups(list) {
+  const startCount = comparisonCount;
+  const buckets = Object.create(null);
+  list.forEach(function (c) { (buckets[c.district] = buckets[c.district] || []).push(c); });
+  const groups = [];
+  Object.keys(buckets).forEach(function (district) {
+    const items = buckets[district];
+    const parent = items.map(function (_, i) { return i; });
+    const find = function (i) { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        if (compareRecords(items[i], items[j])) {
+          const ra = find(i), rb = find(j);
+          if (ra !== rb) parent[rb] = ra;
+        }
+      }
+    }
+    const byRoot = Object.create(null);
+    items.forEach(function (c, i) { const r = find(i); (byRoot[r] = byRoot[r] || []).push(c); });
+    Object.keys(byRoot).forEach(function (r) { if (byRoot[r].length >= 2) groups.push(summarizeGroup(byRoot[r])); });
+  });
+  groups.sort(function (a, b) { return b.size - a.size; });
+  lastGroupComparisons = comparisonCount - startCount;
+  return groups;
+}
+
+function dataChanged() { dataVersion++; }
+
+function getGroups() {
+  if (groupsVersion !== dataVersion || !groupsCache) {
+    groupsCache = buildGroups(complaints);
+    groupsVersion = dataVersion;
+  }
+  return groupsCache;
+}
+
+function buildHotspots(list) {
+  const map = Object.create(null);
+  list.forEach(function (c) {
+    const w = normalizeWard(c.ward);
+    if (!w) return;
+    const key = c.category + "|" + c.district + "|" + w;
+    if (!map[key]) map[key] = { category: c.category, district: c.district, ward: c.ward, count: 0, first: null, latest: null };
+    const h = map[key];
+    h.count++;
+    if (typeof c.createdAt === "number") {
+      h.first = h.first === null ? c.createdAt : Math.min(h.first, c.createdAt);
+      h.latest = h.latest === null ? c.createdAt : Math.max(h.latest, c.createdAt);
+    }
+  });
+  return Object.keys(map).map(function (k) { return map[k]; })
+    .filter(function (h) { return h.count >= 2; })
+    .sort(function (a, b) { return b.count - a.count; });
+}
+
+/* ============================================================
+   8. VALIDATION AND SAFE LOADING
+   ============================================================ */
+function containsPersonalData(text) {
+  const s = String(text || "");
+  const compact = s.replace(/[\s-]/g, "");
+  return /\d{10,}/.test(compact) || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(s);
+}
+
+function validateComplaintInput(input) {
+  const errors = [];
+  const text = cleanText(input.text);
+  const ward = cleanText(input.ward);
+  if (text.length < LIMITS.textMin) errors.push("Please enter a complaint with at least 8 characters.");
+  if (text.length > LIMITS.textMax) errors.push("The complaint is too long. Please keep it under " + LIMITS.textMax + " characters.");
+  if (DISTRICTS.indexOf(input.district) === -1) errors.push("Please choose a district from the list.");
+  if (ward.length > LIMITS.wardMax) errors.push("Ward is too long. Please keep it under " + LIMITS.wardMax + " characters.");
+  else if (ward && !WARD_PATTERN.test(ward)) errors.push("Ward can contain only letters, numbers, spaces and - . , / #");
+  if (containsPersonalData(text) || containsPersonalData(ward)) errors.push("Please remove phone numbers, e-mail addresses or ID numbers. Do not enter personal information.");
+  return { ok: errors.length === 0, errors: errors, clean: { text: text, district: input.district, ward: ward } };
+}
+
+function sanitizeRecord(r) {
+  if (!r || typeof r !== "object") return null;
+  const text = cleanText(r.text);
+  if (text.length < LIMITS.textMin || text.length > LIMITS.textMax) return null;
+  if (DISTRICTS.indexOf(r.district) === -1) return null;
+  const auto = classify(text);
+  const ward = cleanText(r.ward).slice(0, LIMITS.wardMax) || "Not specified";
+  const goodCause = typeof r.cause === "string" && r.cause.trim() && r.cause.trim().toLowerCase() !== "undefined";
+  const goodDept = typeof r.department === "string" && r.department.trim();
+  return {
+    id: typeof r.id === "number" && isFinite(r.id) ? r.id : null,
+    text: text,
+    district: r.district,
+    ward: ward,
+    category: CATEGORIES.indexOf(r.category) !== -1 ? r.category : auto.category,
+    priority: (r.priority === "High" || r.priority === "Medium") ? r.priority : auto.priority,
+    department: goodDept ? cleanText(r.department).slice(0, 80) : auto.department,
+    cause: goodCause ? cleanText(r.cause).slice(0, 80) : auto.cause,
+    createdAt: typeof r.createdAt === "number" && isFinite(r.createdAt) ? r.createdAt : null
+  };
+}
+
+function sanitizeList(raw) {
+  if (!Array.isArray(raw)) return null;
+  const seen = new Set();
+  const out = [];
+  raw.forEach(function (item) {
+    const rec = sanitizeRecord(item);
+    if (!rec) return;
+    if (rec.id === null || seen.has(rec.id)) rec.id = makeId(seen);
+    seen.add(rec.id);
+    out.push(rec);
+  });
+  return out.slice(0, LIMITS.maxRecords);
+}
+
+function validateActionInput(input) {
+  const errors = [];
+  const description = cleanText(input.description);
+  const owner = cleanText(input.owner);
+  const ward = cleanText(input.ward);
+  if (CATEGORIES.indexOf(input.category) === -1) errors.push("Please choose a category from the list.");
+  if (DISTRICTS.indexOf(input.district) === -1) errors.push("Please choose a district from the list.");
+  if (ward.length > LIMITS.wardMax) errors.push("Ward is too long. Please keep it under " + LIMITS.wardMax + " characters.");
+  else if (ward && !WARD_PATTERN.test(ward)) errors.push("Ward can contain only letters, numbers, spaces and - . , / #");
+  if (description.length < LIMITS.actionMin) errors.push("Describe the preventive action in at least 8 characters.");
+  if (description.length > LIMITS.actionMax) errors.push("The action description is too long. Please keep it under " + LIMITS.actionMax + " characters.");
+  if (owner.length < LIMITS.ownerMin) errors.push("Please enter an owner (a role or department).");
+  if (owner.length > LIMITS.ownerMax) errors.push("Owner is too long. Please keep it under " + LIMITS.ownerMax + " characters.");
+  if (!isValidDateString(input.dueDate)) errors.push("Please choose a valid due date.");
+  if (STATUSES.indexOf(input.status) === -1) errors.push("Please choose a status from the list.");
+  if (containsPersonalData(description) || containsPersonalData(owner) || containsPersonalData(ward)) errors.push("Please remove phone numbers, e-mail addresses or ID numbers.");
+  return {
+    ok: errors.length === 0,
+    errors: errors,
+    clean: { category: input.category, district: input.district, ward: ward, description: description, owner: owner, dueDate: input.dueDate, status: input.status }
+  };
+}
+
+function sanitizeAction(a) {
+  if (!a || typeof a !== "object") return null;
+  const v = validateActionInput({
+    category: a.category, district: a.district, ward: a.ward, description: a.description,
+    owner: a.owner, dueDate: a.dueDate, status: STATUSES.indexOf(a.status) !== -1 ? a.status : "Planned"
+  });
+  if (!v.ok) return null;
+  return Object.assign({
+    id: typeof a.id === "number" && isFinite(a.id) ? a.id : null,
+    createdAt: typeof a.createdAt === "number" ? a.createdAt : null,
+    completedAt: v.clean.status === "Completed" && typeof a.completedAt === "number" ? a.completedAt : null
+  }, v.clean);
+}
+
+function sanitizeActionList(raw) {
+  if (!Array.isArray(raw)) return null;
+  const seen = new Set();
+  const out = [];
+  raw.forEach(function (item) {
+    const a = sanitizeAction(item);
+    if (!a) return;
+    if (a.id === null || seen.has(a.id)) a.id = makeId(seen);
+    seen.add(a.id);
+    out.push(a);
+  });
+  return out.slice(0, LIMITS.maxActions);
+}
+
+function isOverdue(action, today) {
+  return action.status !== "Completed" && action.dueDate < today;
+}
+
+/* How many matching complaints were added after an action was completed (only complaints that have a date). */
+function newComplaintsSince(action, list) {
+  if (action.status !== "Completed" || typeof action.completedAt !== "number") return null;
+  const w = normalizeWard(action.ward);
+  return list.filter(function (c) {
+    return c.district === action.district && c.category === action.category &&
+      typeof c.createdAt === "number" && c.createdAt > action.completedAt &&
+      (!w || normalizeWard(c.ward) === w);
+  }).length;
+}
+
+/* ============================================================
+   9. STORAGE
+   ============================================================ */
+function saveData() {
+  try { localStorage.setItem(KEY, JSON.stringify(complaints)); return true; }
+  catch (e) { console.error("Storage unavailable", e); return false; }
+}
+
+function saveActions() {
+  try { localStorage.setItem(ACTION_KEY, JSON.stringify(actions)); return true; }
+  catch (e) { console.error("Storage unavailable", e); return false; }
+}
+
+function loadData() {
+  let list = null;
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved) {
+      const raw = JSON.parse(saved);
+      list = sanitizeList(raw);
+      if (Array.isArray(raw) && raw.length > 0 && list && list.length === 0) list = null;   // everything was invalid: use samples
+    }
+  } catch (e) { list = null; }
+  complaints = list || sanitizeList(samples);
+  try {
+    const savedActions = localStorage.getItem(ACTION_KEY);
+    actions = savedActions ? (sanitizeActionList(JSON.parse(savedActions)) || []) : [];
+  } catch (e) { actions = []; }
+  saveData();
+  saveActions();
+  dataChanged();
+}
+
+/* ============================================================
+   10. SCREENS
+   ============================================================ */
+function showTab(id, button) {
+  document.querySelectorAll("main section").forEach(function (s) { s.classList.add("hidden"); });
+  document.getElementById(id).classList.remove("hidden");
+  const btn = button || document.querySelector('nav button[data-tab="' + id + '"]');
+  document.querySelectorAll("nav button").forEach(function (b) { b.classList.remove("active"); b.removeAttribute("aria-current"); });
+  if (btn) { btn.classList.add("active"); btn.setAttribute("aria-current", "page"); }
+  if (id === "dashboard") renderDashboard();
+  if (id === "insights") renderInsights();
+  if (id === "prevention") renderActions();
+}
+
+function renderDashboard() {
+  document.getElementById("total").textContent = complaints.length;
+  document.getElementById("high").textContent = complaints.filter(function (c) { return c.priority === "High"; }).length;
+  let repeats = 0;
+  getGroups().forEach(function (g) { repeats += g.size - 1; });   // complaints that repeat an earlier one
+  document.getElementById("repeats").textContent = repeats;
+  document.getElementById("departments").textContent = new Set(complaints.map(function (c) { return c.department; })).size;
+  const counts = {};
+  complaints.forEach(function (c) { counts[c.category] = (counts[c.category] || 0) + 1; });
+  document.getElementById("overview").innerHTML =
+    Object.keys(counts).map(function (name) {
+      const count = counts[name];
+      return '<div class="item"><b>' + escapeHTML(name) + '</b><span style="float:right">' + count + '</span>' +
+        '<div aria-hidden="true" style="height:8px;background:#e9edf5;border-radius:10px;margin-top:8px"><div style="height:8px;width:' +
+        Math.round(count / Math.max(complaints.length, 1) * 100) + '%;background:#3157d5;border-radius:10px"></div></div></div>';
+    }).join("");
+  document.getElementById("recent").innerHTML =
+    complaints.slice(0, 5).map(function (c) {
+      return '<div class="item"><b>' + escapeHTML(c.category) + '</b> · ' + escapeHTML(c.district) +
+        '<p class="muted">' + escapeHTML(c.text) + '</p>' +
+        '<span class="tag">' + escapeHTML(c.priority) + '</span></div>';
+    }).join("") || "No complaints yet.";
+}
+
+function planButton(category, district, ward) {
+  return '<button type="button" class="secondary" data-plan="1" data-category="' + escapeHTML(category) +
+    '" data-district="' + escapeHTML(district) + '" data-ward="' + escapeHTML(ward || "") + '">Plan preventive action</button>';
+}
+
+function renderInsights() {
+  const causes = {};
+  complaints.forEach(function (c) {
+    const storedCause = typeof c.cause === "string" ? c.cause.trim() : "";
+    const cause = storedCause && storedCause.toLowerCase() !== "undefined" ? storedCause : classify(c.text || "").cause || "Unclassified service issue";
+    causes[cause] = (causes[cause] || 0) + 1;
+  });
+  document.getElementById("causes").innerHTML =
+    Object.keys(causes).map(function (k) { return [k, causes[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).map(function (pair) {
+      return '<div class="item"><b>' + escapeHTML(pair[0]) + '</b><p class="muted">' + pair[1] + ' related demo complaints found.</p></div>';
+    }).join("") || "No patterns found.";
+
+  const groups = getGroups();
+  document.getElementById("groups").innerHTML = groups.length ? groups.map(function (g) {
+    const factorText = Object.keys(g.factors).map(function (k) { return escapeHTML(k) + " ×" + g.factors[k]; }).join("; ");
+    const actionCount = actions.filter(function (a) { return a.category === g.category && a.district === g.district; }).length;
+    const wardText = g.wards.length ? g.wards.map(escapeHTML).join(", ") : "not specified";
+    const dateText = g.datedCount
+      ? formatDate(g.first) + " to " + formatDate(g.latest) + " (" + g.datedCount + " of " + g.size + " complaints have dates)"
+      : "dates not recorded for these complaints";
+    return '<div class="item"><b>' + escapeHTML(g.category) + ' · ' + escapeHTML(g.district) + '</b> ' +
+      '<span class="tag' + (g.size >= 3 ? ' alert' : '') + '">' + escapeHTML(g.label) + ': ' + g.size + ' complaints</span>' +
+      '<p class="muted">Wards: ' + wardText + '. Reported: ' + dateText + '.</p>' +
+      '<p class="muted">Possible contributing factors (keyword hints, need human verification): ' + factorText + '.</p>' +
+      '<p class="muted">Tracked preventive actions for this category and district: ' + actionCount + '.</p>' +
+      planButton(g.category, g.district, g.wards.length === 1 ? g.wards[0] : "") + '</div>';
+  }).join("") : '<p class="muted">No repeat groups found yet. A group appears when two or more complaints in the same district look related.</p>';
+
+  const spots = buildHotspots(complaints);
+  document.getElementById("hotspots").innerHTML = spots.length ? spots.map(function (h) {
+    const when = h.first !== null ? ' First dated report: ' + formatDate(h.first) + ', latest: ' + formatDate(h.latest) + '.' : '';
+    return '<div class="item"><b>' + escapeHTML(h.category) + ' · ' + escapeHTML(h.district) + ' · ' + escapeHTML(h.ward) + '</b> ' +
+      '<span class="tag">' + h.count + ' reports</span><p class="muted">Reported ' + h.count + ' times in the same place.' + when + '</p></div>';
+  }).join("") : '<p class="muted">No location has two or more reports of the same category yet.</p>';
+
+  const recs = {
+    "Water Supply": "Inspect local pipelines, check supply schedules and review maintenance logs.",
+    "Sanitation": "Review collection routes and missed-pickup records.",
+    "Street Lighting": "Inspect faulty lights and review maintenance response times.",
+    "Pension": "Review pending application records and payment processing delays.",
+    "Roads": "Inspect reported road sections and review repair schedules.",
+    "General": "Review complaint details and route to the appropriate department."
+  };
+  const categories = [];
+  complaints.forEach(function (c) {
+    const cat = c.category || classify(c.text || "").category;
+    if (categories.indexOf(cat) === -1) categories.push(cat);
+  });
+  document.getElementById("recommendations").innerHTML =
+    categories.map(function (c) {
+      return '<div class="item"><b>' + escapeHTML(c) + '</b><p class="muted">' + escapeHTML(recs[c] || recs.General) + '</p></div>';
+    }).join("");
+}
+
+function renderActions() {
+  const today = todayString();
+  const open = actions.filter(function (a) { return a.status !== "Completed"; }).length;
+  const overdue = actions.filter(function (a) { return isOverdue(a, today); }).length;
+  document.getElementById("actTotal").textContent = actions.length;
+  document.getElementById("actOpen").textContent = open;
+  document.getElementById("actOverdue").textContent = overdue;
+  document.getElementById("actDone").textContent = actions.length - open;
+  const sorted = actions.slice().sort(function (a, b) {
+    const ao = a.status === "Completed" ? 1 : 0, bo = b.status === "Completed" ? 1 : 0;
+    return ao - bo || (a.dueDate < b.dueDate ? -1 : (a.dueDate > b.dueDate ? 1 : 0));
+  });
+  document.getElementById("actionList").innerHTML = sorted.length ? sorted.map(function (a) {
+    const since = newComplaintsSince(a, complaints);
+    let outcome;
+    if (a.status !== "Completed") outcome = "Outcome check becomes available once the action is marked Completed.";
+    else if (since === null) outcome = "Completed. Completion time was not recorded, so no outcome check is possible.";
+    else if (since === 0) outcome = "No new matching complaints recorded in this browser since completion.";
+    else outcome = since + " new matching complaint(s) recorded since completion. Review whether the action worked.";
+    const options = STATUSES.map(function (s) {
+      return '<option' + (s === a.status ? ' selected' : '') + '>' + escapeHTML(s) + '</option>';
+    }).join("");
+    return '<div class="item"><b>' + escapeHTML(a.description) + '</b>' +
+      '<p class="muted">' + escapeHTML(a.category) + ' · ' + escapeHTML(a.district) + (a.ward ? ' · ' + escapeHTML(a.ward) : '') + '</p>' +
+      '<p class="muted">Owner: ' + escapeHTML(a.owner) + ' · Due: ' + escapeHTML(a.dueDate) +
+      (isOverdue(a, today) ? ' <span class="tag alert">Overdue</span>' : '') + '</p>' +
+      '<label for="status-' + a.id + '">Status</label><select id="status-' + a.id + '" data-status-for="' + a.id + '">' + options + '</select>' +
+      '<p class="muted">' + escapeHTML(outcome) + '</p>' +
+      '<button type="button" class="secondary" data-delete="' + a.id + '">Delete action</button></div>';
+  }).join("") : '<p class="muted">No preventive actions yet. Add one above, or use "Plan preventive action" on the Root Causes tab.</p>';
+}
+
+/* ============================================================
+   11. ACTIONS THE USER TAKES
+   ============================================================ */
+function analyzeComplaint() {
+  const out = document.getElementById("analysisResult");
+  const v = validateComplaintInput({ text: val("complaint"), district: val("district"), ward: val("ward") });
+  if (!v.ok) {
+    out.innerHTML = '<div class="result warn">' + v.errors.map(function (e) { return '<p>' + escapeHTML(e) + '</p>'; }).join("") + '</div>';
+    return;
+  }
+  const result = classify(v.clean.text);
+  const record = {
+    id: uniqueId(complaints),
+    text: v.clean.text,
+    district: v.clean.district,
+    ward: v.clean.ward || "Not specified",
+    category: result.category,
+    priority: result.priority,
+    department: result.department,
+    cause: result.cause,
+    createdAt: Date.now()
+  };
+  const matches = findMatches(record, complaints);   // compare BEFORE adding, so it never matches itself
+  complaints.unshift(record);
+  if (complaints.length > LIMITS.maxRecords) complaints.length = LIMITS.maxRecords;
+  const saved = saveData();
+  dataChanged();
+  renderDashboard();
+  const group = getGroups().filter(function (g) { return g.members.indexOf(record) !== -1; })[0];
+  const likely = matches.filter(function (m) { return m.level === "duplicate"; }).length;
+  const matchHtml = matches.slice(0, 3).map(function (m) {
+    const snippet = m.record.text.length > 80 ? m.record.text.slice(0, 80) + "..." : m.record.text;
+    return '<p class="muted"><span class="tag' + (m.level === "duplicate" ? ' alert' : '') + '">' +
+      (m.level === "duplicate" ? "Likely duplicate" : "Related") + '</span> ' +
+      escapeHTML(m.record.category) + ' · ' + escapeHTML(m.record.district) + ' · ' + escapeHTML(m.record.ward) +
+      ': "' + escapeHTML(snippet) + '" (' + escapeHTML(m.reasons.join(", ")) + ')</p>';
+  }).join("");
+  out.innerHTML =
+    '<div class="result">' +
+    '<h3>Analysis Result</h3>' +
+    '<p><b>Category:</b> ' + escapeHTML(result.category) + '</p>' +
+    '<p><b>Department:</b> ' + escapeHTML(result.department) + '</p>' +
+    '<p><b>Potential root cause:</b> ' + escapeHTML(result.cause) + '</p>' +
+    '<p><b>Priority:</b> ' + escapeHTML(result.priority) + '</p>' +
+    '<p><b>Possible similar complaints:</b> ' + matches.length + (matches.length ? ' (' + likely + ' likely duplicate, ' + (matches.length - likely) + ' related)' : '') + '</p>' +
+    matchHtml +
+    (group ? '<p class="warn">Repeat group: ' + escapeHTML(group.label) + ' with ' + group.size + ' complaints in ' + escapeHTML(group.category) + ' · ' + escapeHTML(group.district) + '.</p>' : '') +
+    '<p class="muted">This is a rule-based demo assessment. It is not an official decision or verified duplicate match.</p>' +
+    (saved ? '<p class="good">Complaint added to local demo records.</p>' : '<p class="warn">Complaint added for this session, but the browser could not save it.</p>') +
+    (group ? planButton(group.category, group.district, record.ward === "Not specified" ? "" : record.ward) : '') +
+    '</div>';
+}
+
+function clearForm() {
+  setVal("complaint", "");
+  setVal("ward", "");
+  document.getElementById("analysisResult").innerHTML = "";
+}
+
+function planAction(category, district, ward) {
+  setVal("actionCategory", CATEGORIES.indexOf(category) !== -1 ? category : "General");
+  setVal("actionDistrict", DISTRICTS.indexOf(district) !== -1 ? district : DISTRICTS[0]);
+  setVal("actionWard", ward || "");
+  showTab("prevention");
+  document.getElementById("actionDescription").focus();
+}
+
+function addAction() {
+  const box = document.getElementById("actionMessage");
+  const v = validateActionInput({
+    category: val("actionCategory"), district: val("actionDistrict"), ward: val("actionWard"),
+    description: val("actionDescription"), owner: val("actionOwner"), dueDate: val("actionDue"), status: val("actionStatus")
+  });
+  if (!v.ok) {
+    box.innerHTML = '<div class="result warn">' + v.errors.map(function (e) { return '<p>' + escapeHTML(e) + '</p>'; }).join("") + '</div>';
+    return;
+  }
+  if (actions.length >= LIMITS.maxActions) {
+    box.innerHTML = '<div class="result warn"><p>You have reached the limit of ' + LIMITS.maxActions + ' actions. Delete one first.</p></div>';
+    return;
+  }
+  const now = Date.now();
+  actions.unshift(Object.assign({ id: uniqueId(actions), createdAt: now, completedAt: v.clean.status === "Completed" ? now : null }, v.clean));
+  const saved = saveActions();
+  renderActions();
+  setVal("actionDescription", "");
+  setVal("actionOwner", "");
+  setVal("actionWard", "");
+  setVal("actionDue", "");
+  setVal("actionStatus", "Planned");
+  box.innerHTML = saved ? '<div class="result"><p class="good">Action saved.</p></div>'
+    : '<div class="result"><p class="warn">Action added for this session, but the browser could not save it.</p></div>';
+}
+
+function changeActionStatus(id, status) {
+  const a = actions.filter(function (x) { return String(x.id) === String(id); })[0];
+  if (!a || STATUSES.indexOf(status) === -1) return;
+  a.status = status;
+  a.completedAt = status === "Completed" ? (a.completedAt || Date.now()) : null;
+  saveActions();
+  renderActions();
+}
+
+function deleteAction(id) {
+  if (!window.confirm("Delete this preventive action?")) return;
+  actions = actions.filter(function (x) { return String(x.id) !== String(id); });
+  saveActions();
+  renderActions();
+}
+
+/* ============================================================
+   12. TESTS (shown in the Testing tab)
+   ============================================================ */
+function getTestResults() {
+  const tests = [];
+  function check(name, fn) {
+    let ok = false;
+    try { ok = !!(typeof fn === "function" ? fn() : fn); } catch (e) { ok = false; }
+    tests.push({ name: name, passed: ok });
+  }
+  function mk(text, district, ward, category, createdAt) {
+    return { id: Math.floor(Math.random() * 1e9), text: text, district: district, ward: ward, category: category || "Water Supply",
+      priority: "Medium", department: "Test Dept", cause: "Test cause", createdAt: createdAt === undefined ? null : createdAt };
+  }
+  const longText = new Array(1002).join("a");
+
+  /* Original tests (kept) */
+  check("Complaint classification", function () { return classify("Water supply stopped").category === "Water Supply"; });
+  check("Sanitation classification", function () { return classify("Garbage not collected").category === "Sanitation"; });
+  check("Pension classification", function () { return classify("Pension payment delayed").category === "Pension"; });
+  check("High priority detection", function () { return classify("Water stopped for 3 days").priority === "High"; });
+  check("Text normalization", function () { return normalize(" WATER! ") === "water"; });
+  check("Duplicate similarity", function () { return similarity("water supply stopped", "water supply stopped") === 1; });
+  check("Empty text similarity", function () { return similarity("", "water") === 0; });
+  check("HTML escaping", function () { return escapeHTML("<test>").includes("&lt;"); });
+  check("Sample dataset exists", function () { return samples.length >= 5; });
+
+  /* Classification edge cases */
+  check("Hindi water complaint is classified", function () { return classify("पानी नहीं आ रहा").category === "Water Supply"; });
+  check("Hindi pension complaint is classified", function () { return classify("पेंशन नहीं मिली").category === "Pension"; });
+  check("Roads classification", function () { return classify("Big pothole on the road").category === "Roads"; });
+  check("Unknown text falls back to General", function () { return classify("hello there friend").category === "General"; });
+  check("Normal complaint is Medium priority", function () { return classify("Garbage not collected today").priority === "Medium"; });
+
+  /* Text handling */
+  check("Hindi vowel marks are kept", function () { return normalize("पानी नहीं!") === "पानी नहीं"; });
+  check("Stopwords are removed from tokens", function () { const t = tokenize("The water in Ward 5"); return t.indexOf("the") === -1 && t.indexOf("in") === -1 && t.indexOf("water") !== -1 && t.indexOf("5") !== -1; });
+  check("Tokens are built only once per complaint", function () {
+    const r = mk("water supply stopped", "Bhopal", "Ward 1");
+    const before = tokenizeRuns; getTokens(r); getTokens(r); getTokens(r);
+    return tokenizeRuns === before + 1;
+  });
+  check("Completely different text scores 0", function () { return similarity("water supply stopped", "pension payment delayed") === 0; });
+  check("Stopword-only text scores 0", function () { return similarity("the in of", "the in of") === 0; });
+  check("cleanText removes control characters", function () { return cleanText("a\u0000b\nc  d") === "a b c d"; });
+
+  /* Duplicate detection */
+  check("Ward names are compared fairly", function () { return normalizeWard("Ward 5") === "5" && normalizeWard("ward-5") === "5" && normalizeWard("Not specified") === "" && normalizeWard("") === ""; });
+  check("Same text, district, ward and category is a likely duplicate", function () {
+    const m = compareRecords(mk("Garbage not collected near main road", "Indore", "Ward 12", "Sanitation"), mk("Garbage not collected near main road", "Indore", "Ward 12", "Sanitation"));
+    return m && m.level === "duplicate" && m.score >= MATCH.duplicate;
+  });
+  check("Different district is never a match", function () {
+    return compareRecords(mk("Garbage not collected near main road", "Indore", "Ward 12", "Sanitation"), mk("Garbage not collected near main road", "Bhopal", "Ward 12", "Sanitation")) === null;
+  });
+  check("Same words in a different ward is only 'related'", function () {
+    const m = compareRecords(mk("Garbage not collected near main road", "Indore", "Ward 12", "Sanitation"), mk("Garbage not collected near main road", "Indore", "Ward 3", "Sanitation"));
+    return m && m.level === "related";
+  });
+  check("Missing ward can still match on text", function () {
+    const m = compareRecords(mk("Garbage not collected near main road", "Indore", "Not specified", "Sanitation"), mk("Garbage not collected near main road", "Indore", "Ward 12", "Sanitation"));
+    return m && m.level === "duplicate";
+  });
+  check("Same ward and category with unrelated text is not a match", function () {
+    return compareRecords(mk("Garbage not collected", "Indore", "Ward 12", "Sanitation"), mk("Drain overflowing badly", "Indore", "Ward 12", "Sanitation")) === null;
+  });
+  check("Location alone never creates a match", function () {
+    return compareRecords(mk("alpha beta gamma", "Indore", "Ward 1", "Roads"), mk("delta epsilon zeta", "Indore", "Ward 1", "Roads")) === null;
+  });
+  check("findMatches ignores itself and other districts", function () {
+    const a = mk("Water supply stopped in Ward 5", "Bhopal", "Ward 5");
+    const list = [a, mk("Water supply stopped in Ward 5", "Bhopal", "Ward 5"), mk("Water supply stopped in Ward 5", "Indore", "Ward 5")];
+    const found = findMatches(a, list);
+    return found.length === 1 && found[0].record !== a && found[0].record.district === "Bhopal";
+  });
+
+  /* Grouping and recurrence */
+  check("Sample data forms one repeat group of 2", function () { const g = buildGroups(sanitizeList(samples)); return g.length === 1 && g[0].size === 2 && g[0].category === "Water Supply"; });
+  check("Empty list gives no groups", function () { return buildGroups([]).length === 0; });
+  check("Three matching complaints form a Persistent group", function () {
+    const g = buildGroups([mk("Water supply stopped in Ward 5", "Bhopal", "Ward 5"), mk("Water supply stopped in Ward 5", "Bhopal", "Ward 5"), mk("Water supply stopped in Ward 5", "Bhopal", "Ward 5")]);
+    return g.length === 1 && g[0].size === 3 && g[0].label === "Persistent";
+  });
+  check("Same text in different districts makes no group", function () {
+    return buildGroups([mk("Water supply stopped in Ward 5", "Bhopal", "Ward 5"), mk("Water supply stopped in Ward 5", "Indore", "Ward 5")]).length === 0;
+  });
+  check("Unrelated complaints stay out of groups", function () {
+    return buildGroups([mk("Water supply stopped in Ward 5", "Bhopal", "Ward 5"), mk("Pension payment delayed", "Bhopal", "Ward 8", "Pension")]).length === 0;
+  });
+  check("Group records first and latest report dates", function () {
+    const g = buildGroups([mk("Water supply stopped in Ward 5", "Bhopal", "Ward 5", "Water Supply", 1000), mk("Water supply stopped in Ward 5", "Bhopal", "Ward 5", "Water Supply", 5000), mk("Water supply stopped in Ward 5", "Bhopal", "Ward 5", "Water Supply", null)])[0];
+    return g.first === 1000 && g.latest === 5000 && g.datedCount === 2;
+  });
+  check("Only same-district pairs are compared (efficiency)", function () {
+    const list = [];
+    for (let i = 0; i < 200; i++) list.push(mk("complaint number " + i + " water", DISTRICTS[i % 5], "Ward " + (i % 7)));
+    buildGroups(list);
+    return lastGroupComparisons === 5 * (40 * 39 / 2) && lastGroupComparisons < 200 * 199 / 2;
+  });
+  check("Group results are reused until data changes", function () { const a = getGroups(); const b = getGroups(); dataChanged(); return a === b && getGroups() !== a; });
+  check("Location hotspot needs 2+ reports in the same ward", function () {
+    const h = buildHotspots([mk("a water", "Bhopal", "Ward 5"), mk("b water", "Bhopal", "ward 5"), mk("c water", "Bhopal", "Ward 9"), mk("d water", "Bhopal", "Not specified"), mk("e water", "Bhopal", "")]);
+    return h.length === 1 && h[0].count === 2;
+  });
+  check("Contributing factor reads keywords", function () { return contributingFactor({ category: "Water Supply", text: "Pipe leak near market" }) === "Possible pipeline leak or damage"; });
+  check("Contributing factor has a safe default", function () { return contributingFactor({ category: "Water Supply", text: "no water" }) === "Supply interruption (reason not stated)"; });
+
+  /* Validation and security */
+  check("HTML escaping covers & \" and '", function () { return escapeHTML("&\"'<>") === "&amp;&quot;&#39;&lt;&gt;"; });
+  check("Too-short complaint is rejected", function () { return !validateComplaintInput({ text: "short", district: "Bhopal", ward: "" }).ok; });
+  check("Too-long complaint is rejected", function () { return !validateComplaintInput({ text: longText, district: "Bhopal", ward: "" }).ok; });
+  check("Unknown district is rejected", function () { return !validateComplaintInput({ text: "Water supply stopped today", district: "Atlantis", ward: "" }).ok; });
+  check("Ward with HTML characters is rejected", function () { return !validateComplaintInput({ text: "Water supply stopped today", district: "Bhopal", ward: "<script>x</script>" }).ok; });
+  check("Hindi ward name is accepted", function () { return validateComplaintInput({ text: "Water supply stopped today", district: "Bhopal", ward: "वार्ड 5" }).ok; });
+  check("Phone number is rejected", function () { return !validateComplaintInput({ text: "Call me on 98765 43210 about water", district: "Bhopal", ward: "" }).ok; });
+  check("E-mail address is rejected", function () { return !validateComplaintInput({ text: "Write to someone@example.com about water", district: "Bhopal", ward: "" }).ok; });
+  check("Normal numbers are not treated as personal data", function () { return !containsPersonalData("Water stopped for 3 days in Ward 5 near house 42"); });
+  check("Valid complaint is accepted", function () { return validateComplaintInput({ text: "Water supply stopped in Ward 5", district: "Bhopal", ward: "Ward 5" }).ok; });
+  check("Saved data that is not a list is ignored", function () { return sanitizeList("bad") === null && sanitizeList({}) === null; });
+  check("Broken saved records are dropped", function () { return sanitizeList([null, 5, "x", {}, { text: "short", district: "Bhopal" }, { text: "Valid complaint text here", district: "Nowhere" }]).length === 0; });
+  check("Tampered category is repaired", function () {
+    const r = sanitizeList([{ id: 1, text: "Water supply stopped in Ward 5", district: "Bhopal", category: "<img src=x>", priority: "??" }])[0];
+    return r.category === "Water Supply" && r.priority === "Medium" && r.ward === "Not specified";
+  });
+  check("Old saved records without a cause or date still load", function () {
+    const r = sanitizeList([{ id: 1, text: "Water supply stopped in Ward 5", district: "Bhopal", ward: "Ward 5", category: "Water Supply", priority: "High", department: "PHE" }])[0];
+    return r.cause === "Water supply disruption" && r.createdAt === null;
+  });
+  check("Duplicate saved IDs are made unique", function () {
+    const l = sanitizeList([{ id: 7, text: "Water supply stopped in Ward 5", district: "Bhopal" }, { id: 7, text: "Garbage not collected near road", district: "Indore" }]);
+    return l.length === 2 && l[0].id !== l[1].id;
+  });
+  check("Saved list is capped", function () {
+    const big = []; for (let i = 0; i < LIMITS.maxRecords + 100; i++) big.push({ id: i + 1, text: "Water supply stopped number " + i, district: "Bhopal" });
+    return sanitizeList(big).length === LIMITS.maxRecords;
+  });
+
+  /* Preventive action tracker */
+  const goodAction = { category: "Water Supply", district: "Bhopal", ward: "Ward 5", description: "Inspect and repair the main pipeline", owner: "Junior Engineer", dueDate: "2026-12-31", status: "Planned" };
+  check("Valid action is accepted", function () { return validateActionInput(goodAction).ok; });
+  check("Action without an owner is rejected", function () { return !validateActionInput(Object.assign({}, goodAction, { owner: "" })).ok; });
+  check("Action with an impossible date is rejected", function () { return !validateActionInput(Object.assign({}, goodAction, { dueDate: "2026-02-30" })).ok; });
+  check("Action with an unknown status is rejected", function () { return !validateActionInput(Object.assign({}, goodAction, { status: "Done!" })).ok; });
+  check("Action owner with a phone number is rejected", function () { return !validateActionInput(Object.assign({}, goodAction, { owner: "Call 9876543210" })).ok; });
+  check("Date checks work", function () { return isValidDateString("2026-12-15") && !isValidDateString("15-12-2026") && !isValidDateString("") && !isValidDateString(null); });
+  check("Open action past its due date is overdue", function () { return isOverdue({ status: "Planned", dueDate: "2020-01-01" }, "2026-12-01") === true; });
+  check("Completed action is never overdue", function () { return isOverdue({ status: "Completed", dueDate: "2020-01-01" }, "2026-12-01") === false; });
+  check("Future due date is not overdue", function () { return isOverdue({ status: "In progress", dueDate: "2030-01-01" }, "2026-12-01") === false; });
+  check("Broken saved actions are dropped", function () { return sanitizeActionList([null, 3, {}, { description: "x" }]).length === 0 && sanitizeActionList("bad") === null; });
+  check("Outcome check counts only later matching complaints", function () {
+    const done = { status: "Completed", completedAt: 1000, district: "Bhopal", category: "Water Supply", ward: "Ward 5" };
+    const list = [mk("x water", "Bhopal", "Ward 5", "Water Supply", 2000), mk("y water", "Bhopal", "Ward 5", "Water Supply", 500),
+      mk("z water", "Bhopal", "Ward 9", "Water Supply", 3000), mk("w water", "Indore", "Ward 5", "Water Supply", 3000), mk("v water", "Bhopal", "Ward 5", "Water Supply", null)];
+    return newComplaintsSince(done, list) === 1;
+  });
+  check("Outcome check is unavailable for open actions", function () { return newComplaintsSince({ status: "Planned", completedAt: null, district: "Bhopal", category: "Water Supply", ward: "" }, []) === null; });
+
+  return tests;
+}
+
+function runTests() {
+  const tests = getTestResults();
+  const passed = tests.filter(function (t) { return t.passed; }).length;
+  document.getElementById("testResults").innerHTML =
+    '<div class="result"><h3>Test Summary: ' + passed + '/' + tests.length + ' Passed</h3>' +
+    tests.map(function (t) {
+      return '<p><span aria-hidden="true">' + (t.passed ? '✅' : '❌') + '</span> <b class="' + (t.passed ? 'good' : 'warn') + '">' +
+        (t.passed ? 'PASS' : 'FAIL') + '</b> ' + escapeHTML(t.name) + '</p>';
+    }).join("") + '</div>';
+}
+
+/* ============================================================
+   13. START
+   ============================================================ */
+function fillSelect(id, values) {
+  document.getElementById(id).innerHTML = values.map(function (v) { return '<option>' + escapeHTML(v) + '</option>'; }).join("");
+}
+
+function handlePlanClick(e) {
+  const b = e.target && e.target.closest ? e.target.closest("button[data-plan]") : null;
+  if (b) planAction(b.getAttribute("data-category"), b.getAttribute("data-district"), b.getAttribute("data-ward"));
+}
+
+function wireEvents() {
+  document.getElementById("insights").addEventListener("click", handlePlanClick);
+  document.getElementById("analysisResult").addEventListener("click", handlePlanClick);
+  const list = document.getElementById("actionList");
+  list.addEventListener("change", function (e) {
+    const id = e.target && e.target.getAttribute ? e.target.getAttribute("data-status-for") : null;
+    if (id) changeActionStatus(id, e.target.value);
+  });
+  list.addEventListener("click", function (e) {
+    const b = e.target && e.target.closest ? e.target.closest("button[data-delete]") : null;
+    if (b) deleteAction(b.getAttribute("data-delete"));
+  });
+}
+
+function init() {
+  fillSelect("actionCategory", CATEGORIES);
+  fillSelect("actionDistrict", DISTRICTS);
+  fillSelect("actionStatus", STATUSES);
+  loadData();
+  renderDashboard();
+  renderActions();
+  wireEvents();
+}
+
+init();
 </script>
 </body>
 </html>
-
