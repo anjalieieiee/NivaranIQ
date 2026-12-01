@@ -297,9 +297,13 @@ function renderInsights(){
  const causes={};
 
  complaints.forEach(c=>{
-  const cause=c.cause || classify(c.text || "").cause || "Unclassified service issue";
+  const storedCause = typeof c.cause === "string" ? c.cause.trim() : "";
+  const cause = storedCause && storedCause.toLowerCase() !== "undefined"
+   ? storedCause
+   : classify(c.text || "").cause || "Unclassified service issue";
+
   causes[cause]=(causes[cause]||0)+1;
- });
+});
 
  document.getElementById("causes").innerHTML=
  Object.entries(causes).sort((a,b)=>b[1]-a[1]).map(([cause,count])=>
