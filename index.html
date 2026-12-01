@@ -292,11 +292,15 @@ function renderDashboard(){
  ).join("")||"No complaints yet.";
 }
 
+
 function renderInsights(){
  const causes={};
+
  complaints.forEach(c=>{
-  causes[c.cause]=(causes[c.cause]||0)+1;
+  const cause=c.cause || classify(c.text || "").cause || "Unclassified service issue";
+  causes[cause]=(causes[cause]||0)+1;
  });
+
  document.getElementById("causes").innerHTML=
  Object.entries(causes).sort((a,b)=>b[1]-a[1]).map(([cause,count])=>
  '<div class="item"><b>'+escapeHTML(cause)+'</b><p class="muted">'+count+' related demo complaints found.</p></div>'
@@ -311,7 +315,8 @@ function renderInsights(){
  "General":"Review complaint details and route to the appropriate department."
  };
 
- const categories=[...new Set(complaints.map(c=>c.category))];
+ const categories=[...new Set(complaints.map(c=>c.category || classify(c.text || "").category))];
+
  document.getElementById("recommendations").innerHTML=
  categories.map(c=>'<div class="item"><b>'+escapeHTML(c)+'</b><p class="muted">'+(actions[c]||actions.General)+'</p></div>').join("");
 }
@@ -353,3 +358,4 @@ renderDashboard();
 </script>
 </body>
 </html>
+
