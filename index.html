@@ -1004,7 +1004,7 @@ function getTestResults() {
   check("Too-short complaint is rejected", function () { return !validateComplaintInput({ text: "short", district: "Bhopal", ward: "" }).ok; });
   check("Too-long complaint is rejected", function () { return !validateComplaintInput({ text: longText, district: "Bhopal", ward: "" }).ok; });
   check("Unknown district is rejected", function () { return !validateComplaintInput({ text: "Water supply stopped today", district: "Atlantis", ward: "" }).ok; });
-  check("Ward with HTML characters is rejected", function () { return !validateComplaintInput({ text: "Water supply stopped today", district: "Bhopal", ward: "<script>x</script>" }).ok; });
+  check("Ward with HTML characters is rejected", function () { return !validateComplaintInput({ text: "Water supply stopped today", district: "Bhopal", ward: "<scr" + "ipt>x</scr" + "ipt>" }).ok; });
   check("Hindi ward name is accepted", function () { return validateComplaintInput({ text: "Water supply stopped today", district: "Bhopal", ward: "वार्ड 5" }).ok; });
   check("Phone number is rejected", function () { return !validateComplaintInput({ text: "Call me on 98765 43210 about water", district: "Bhopal", ward: "" }).ok; });
   check("E-mail address is rejected", function () { return !validateComplaintInput({ text: "Write to someone@example.com about water", district: "Bhopal", ward: "" }).ok; });
